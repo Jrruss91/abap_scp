@@ -1,0 +1,97 @@
+@Metadata.layer: #CORE
+annotate entity ZC_LIBROS_5874 with
+{
+  @UI :
+   {
+
+   facet: [{ id : 'DetallesLibro',
+             label: 'Detalles de la biblioteca',
+             type: #COLLECTION,
+             position: 10 },
+             { id: 'Libro',
+               parentId: 'DetallesLibro',
+               label: 'Detalles',
+               type: #FIELDGROUP_REFERENCE,
+               targetQualifier: 'DetallesLibro',
+               position: 10},
+              { id: 'Compradores',
+                label: 'Clientes',
+                type: #LINEITEM_REFERENCE,
+                targetElement: '_Clientes',
+                position: 30 }],
+   fieldGroup: [{ qualifier: 'DetallesLibro',
+                  position: 10 }]}
+
+  IdLibro;
+  @UI.fieldGroup: [{ qualifier: 'DetallesLibro',
+                     position: 20 }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 20,
+                 importance: #HIGH }]
+  @Search.defaultSearchElement: true
+  @Search.fuzzinessThreshold: 0.9
+  @Search.ranking: #HIGH
+  Titulo;
+  @Consumption.valueHelpDefinition: [{ entity: {
+      name: 'ZC_CATEGORIAS_5874',
+      element: 'Descripcion'
+  } }]
+  @UI.fieldGroup: [{ qualifier: 'DetallesLibro',
+                     position: 30 }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [{ position: 30,
+                 importance: #HIGH }]
+  @Search.defaultSearchElement: true
+  @Search.fuzzinessThreshold: 0.9
+  @Search.ranking: #HIGH
+  Categoria;
+  @UI.fieldGroup: [{ qualifier: 'DetallesLibro',
+                   position: 40 }]
+  @UI.lineItem: [{ position: 40,
+                 importance: #HIGH }]
+  Autor;
+  @UI.lineItem: [{ position: 50,
+                 importance: #HIGH }]
+  @Search.defaultSearchElement: true
+  @Search.fuzzinessThreshold: 0.9
+  @Search.ranking: #HIGH
+  @UI.selectionField: [{ position: 50 }]
+  Editorial;
+  @UI.fieldGroup: [{ qualifier: 'DetallesLibro',
+                     position: 50 }]
+  @UI.lineItem: [{ position: 60,
+                 importance: #HIGH }]
+  Idioma;
+  @UI.lineItem: [{ position: 70,
+                 importance: #HIGH }]
+  Paginas;
+  @UI.fieldGroup: [{ qualifier: 'DetallesLibro',
+                   position: 60 }]
+  @UI.lineItem: [{ position: 80,
+                 importance: #HIGH }]
+  Precio;
+  @UI.lineItem: [{ position: 90,
+                 importance: #HIGH,
+                 value: 'Text',
+                 criticality: 'Ventas',
+                 label: 'Estatus Ventas' }]
+  Ventas;
+  //  @UI.lineItem: [{ position: 100,
+  //               importance: #HIGH }]
+  //  Moneda;
+  //  @UI.lineItem: [{ position: 110,
+  //                 importance: #HIGH }]
+  //  Formato;
+  @UI.lineItem: [{ position: 100,
+                 importance: #HIGH }]
+  descripcion;
+  //  @UI.lineItem: [{ position: 130,
+  //                 importance: #HIGH }]
+  //  Imagen;
+  /* Associations */
+  @UI: {
+  lineItem: [{ position: 110,
+               importance: #HIGH }]}
+  _Clientes;
+
+}

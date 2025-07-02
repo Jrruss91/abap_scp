@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition Libros'
+define service ZSD_LIBROS_5874 {
+  expose ZC_LIBROS_5874;
+  expose ZC_CLIENTES_5874;
+}

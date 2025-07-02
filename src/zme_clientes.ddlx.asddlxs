@@ -1,0 +1,52 @@
+@Metadata.layer: #CORE
+annotate entity ZC_CLIENTES_5874 with
+{
+
+  @UI : {
+
+
+  facet: [{ id: 'DetallesCliente',
+            label : 'Detalle del Cliente',
+            type  : #COLLECTION,
+            position: 10 },
+           {id : 'Cliente',
+            parentId: 'DetallesCliente',
+            label: 'Detalles',
+            type: #FIELDGROUP_REFERENCE,
+            targetQualifier: 'DetallesCliente',
+            position: 10}]
+
+
+  }
+  IdLibro;
+  @UI.fieldGroup: [{ qualifier: 'DetallesCliente',
+                   position: 20 }]
+  @UI.lineItem: [{ position: 20,
+                   importance: #HIGH }]
+  IdCliente;
+  @UI.fieldGroup: [{ qualifier: 'DetallesCliente',
+                   position: 30 }]
+  @UI.lineItem: [{ position: 30,
+               importance: #HIGH }]
+  Acceso;
+  @UI.fieldGroup: [{ qualifier: 'DetallesCliente',
+                     position: 40,
+                     label: 'Nombre y Apellido' }]
+  @UI.lineItem: [{ position: 40,
+                   importance: #HIGH,
+                   label: 'Nombre Completo'}]
+  NombreCompleto;
+  //  @UI.lineItem: [{ position: 50,
+  //               importance: #MEDIUM }]
+  //  apellidos;
+  @UI.fieldGroup: [{ qualifier: 'DetallesCliente',
+                   position: 50,
+                   hidden: true }]
+  @UI.lineItem: [{ position: 50,
+                   importance: #HIGH}]
+  Email;
+  //  @UI.lineItem: [{ position: 60,
+  //               importance: #HIGH}]
+  //  Imagen;
+
+}
