@@ -1,12 +1,36 @@
-managed; //implementation in class zbp_i_travel_5874 unique;
+managed;
 //strict ( 2 ); //Uncomment this line in order to enable strict mode 2. The strict mode has two variants (strict(1), strict(2)) and is prerequisite to be future proof regarding syntax and to be able to release your BO.
 
 define behavior for Z_I_TRAVEL_5874 alias Travel
+implementation in class zbp_i_travel_5874 unique
 persistent table ztb_travel_5874
 lock master
-//authorization master ( instance )
-//etag master <field_name>
+authorization master ( instance )
+etag master LastChangedAt
 {
+
+  field ( readonly ) LastChangedAt, LastChangedBy, CreatedAt, CreatedBy;
+  // Mandatory fields that are required to create a travel
+  field ( mandatory ) AgencyId, OverallStatus, BookingFee, CurrencyCode;
+  // Dynamic field control
+  field ( features : instance ) Travelid;
+
+  create ( authorization : global );
+  update;
+  delete;
+
+  // Validations
+  validation validateCustomer on save { field CustomerId; }
+  validation validateDates on save { field BeginDate, EndDate; }
+  validation validateStatus on save { field OverallStatus; }
+
+  // actions
+  action ( features : instance ) acceptTravel result [1] $self;
+  action ( features : instance ) rejectTravel result [1] $self;
+
+  action createTravelByTemplate result [1] $self;
+
+  association _Booking { create; }
 
   mapping for ztb_travel_5874
     {
@@ -25,19 +49,14 @@ lock master
       LastChangedBy = last_changed_by;
       LastChangedAt = last_changed_at;
     }
-
-  create ( authorization : global );
-  update;
-  delete;
-  field ( readonly ) TravelId;
-  association _Booking { create; }
 }
 
 define behavior for Z_I_BOOKING_5874 alias Booking
+implementation in class zbp_i_booking_5874 unique
 persistent table ztb_booking_5874
 lock dependent by _Travel
-//authorization dependent by _Travel
-//etag master <field_name>
+authorization dependent by _Travel
+etag master LastChangedAt
 {
   mapping for ztb_booking_5874
     {
@@ -54,23 +73,41 @@ lock dependent by _Travel
       LastChangedAt = last_changed_at;
     }
 
+  field ( readonly ) TravelId;
+  field ( mandatory ) CarrierId, ConnectionId, FlightDate, BookingStatus;
+
   update;
   delete;
-  field ( readonly ) TravelId, BookingId;
+
+  // Validations
+
+  validation validateStatus on save { field BookingStatus; }
+
+  // determinations
+  determination calculateTotalFlightPrice on modify { field FlightPrice, CurrencyCode; }
+
+  //  field ( readonly ) TravelId, BookingId;
   association _Travel;
   association _BookSuppl { create; }
 }
 
 define behavior for Z_I_BOOKSUPPL_5874 alias Supplement
+implementation in class zbp_i_booksuppl_5874 unique
 with unmanaged save
 //persistent table zbooksuppl_5874
 lock dependent by _Travel
-//authorization dependent by _Travel
-//etag master <field_name>
+authorization dependent by _Travel
+etag master LastChangedAt
 {
+  field ( readonly ) TravelId, BookingId;
+  field ( mandatory ) SupplementId, Price;
   update;
   delete;
-  field ( readonly ) TravelId, BookingId, BookingSupplementId;
+
+  // determinations
+  determination calculateTotalSupplPrice on modify { field Price, CurrencyCode; }
+
+  //  field ( readonly ) TravelId, BookingId, BookingSupplementId;
   association _Travel;
   association _Booking;
 }
