@@ -5,7 +5,7 @@ define behavior for Z_I_TRAVEL_5874 alias Travel
 implementation in class zbp_i_travel_5874 unique
 persistent table ztb_travel_5874
 lock master
-authorization master ( instance )
+authorization master ( global )
 etag master LastChangedAt
 {
 
@@ -13,7 +13,7 @@ etag master LastChangedAt
   // Mandatory fields that are required to create a travel
   field ( mandatory ) AgencyId, OverallStatus, BookingFee, CurrencyCode;
   // Dynamic field control
-  field ( features : instance ) Travelid;
+  field ( readonly : update ) Travelid;
 
   create ( authorization : global );
   update;
